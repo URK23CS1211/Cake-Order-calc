@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cake Order Calculator</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fff0f5;
+        text-align: center;
+        margin-top: 50px;
+    }
+    h2 {
+        color: #e75480;
+    }
+    .container {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 20px;
+        width: 400px;
+        margin: auto;
+        box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+    }
+    input, select, button {
+        width: 90%;
+        padding: 10px;
+        margin: 10px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+    button {
+        background-color: #e75480;
+        color: white;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #ff7ca8;
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h2>Cake Order Calculator</h2>
+        <label>Customer Name:</label><br>
+        <input type="text" id="name" placeholder="Enter your name"><br>
+
+        <label>Choose Cake Type:</label><br>
+        <select id="cakeType">
+            <option value="">Select Cake</option>
+            <option value="Chocolate">Chocolate - ₹500</option>
+            <option value="Vanilla">Vanilla - ₹400</option>
+            <option value="Red Velvet">Red Velvet - ₹700</option>
+            <option value="Black Forest">Black Forest - ₹600</option>
+        </select><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" id="qty" placeholder="Enter quantity"><br>
+
+        <label>Extra Decoration (Optional):</label><br>
+        <select id="decoration">
+            <option value="0">None</option>
+            <option value="100">Birthday Tag - ₹100</option>
+            <option value="150">Candles - ₹150</option>
+            <option value="200">Gift Wrap - ₹200</option>
+        </select><br>
+
+        <button id="calculate">Calculate Total</button>
+        <div id="result"></div>
+    </div>
+
+<script>
+$(document).ready(function(){
+    $("#calculate").click(function(){
+        let name = $("#name").val();
+        let cakeType = $("#cakeType").val();
+        let qty = parseInt($("#qty").val());
+        let decoration = parseInt($("#decoration").val());
+
+        if(name=="" || cakeType=="" || isNaN(qty) || qty<=0){
+            alert("Please fill all fields correctly!");
+            return;
+        }
+
+        let price = 0;
+        if(cakeType === "Chocolate") price = 500;
+        else if(cakeType === "Vanilla") price = 400;
+        else if(cakeType === "Red Velvet") price = 700;
+        else if(cakeType === "Black Forest") price = 600;
+
+        let total = (price * qty) + decoration;
+        $("#result").html(`<b>${name}</b>, your total for ${qty} ${cakeType} cake(s) is ₹${total}`);
+    });
+});
+</script>
+</body>
+</html>
